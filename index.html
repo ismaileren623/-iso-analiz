@@ -1,82 +1,74 @@
 <!DOCTYPE html>
 <html lang="tr">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ISO ANALİZ</title>
-<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-<style>
-*{box-sizing:border-box}
-body{margin:0;background:#080d12;color:white;font-family:Arial,sans-serif;transition:.3s}
-body.light{background:#f4f6f8;color:#111}
-header{background:#101820;padding:12px 16px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #293945;position:sticky;top:0;z-index:10;gap:10px}
-body.light header{background:#fff;border-color:#ddd}
-.logo{font-size:22px;font-weight:bold;color:#35ee7b;white-space:nowrap}
-.sponsors{display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:center}
-.sponsor-link{display:inline-flex;align-items:center;gap:6px;text-decoration:none;padding:5px 10px;border-radius:8px;font-size:12px;font-weight:600;transition:.2s}
-.sponsor-link.star{background:#2a2410;color:#f0c040;border:1px solid #5a4a1a}
-.sponsor-link.onewin{background:#0a1628;color:#00a3ff;border:1px solid #1a3a5c}
-.sponsor-link:hover{opacity:.85;transform:translateY(-1px)}
-.onewin-logo{font-weight:800;font-size:15px;letter-spacing:-0.5px}
-.onewin-logo span{color:#00a3ff}
-.theme-btn{background:#18242e;color:white;border:0;padding:8px 12px;border-radius:8px;cursor:pointer;flex-shrink:0}
-main{max-width:980px;margin:auto;padding:15px}
-.panel{background:#111a23;border:1px solid #293945;border-radius:15px;padding:18px;margin-bottom:16px}
-body.light .panel{background:#fff;border-color:#ddd}
-h2{margin-top:0}
-label{display:block;margin:10px 0 5px;color:#aab7c3}
-select,button,input,textarea{width:100%;padding:12px;border-radius:8px;border:1px solid #344451;background:#18242e;color:white;font-size:15px}
-body.light select,body.light button,body.light input,body.light textarea{background:#f0f0f0;color:#111;border-color:#ccc}
-button{margin-top:10px;background:#27d96d;color:#06120a;font-weight:bold;border:0;cursor:pointer}
-.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
-.tabs button{flex:1;min-width:80px;padding:8px;background:#18242e;border:1px solid #344451;border-radius:8px;color:white;margin-top:0;font-size:12px}
-.tabs button.active{background:#27d96d;color:#06120a}
-table{width:100%;border-collapse:collapse;margin-top:8px;font-size:13px}
-th,td{padding:6px;text-align:left;border-bottom:1px solid #293945}
-th{color:#35ee7b}
-.match{background:#192630;padding:10px;border-radius:8px;margin:6px 0;font-size:14px;cursor:pointer}
-body.light .match{background:#f5f5f5}
-.live{color:#ff6b6b;font-weight:bold}
-.report-box{background:#192630;padding:14px;border-radius:10px;margin-top:10px;line-height:1.55}
-.prob{font-size:18px;font-weight:bold;margin:10px 0;text-align:center}
-.prob-bar{height:7px;background:#293945;border-radius:4px;overflow:hidden;margin:6px 0 12px}
-.prob-fill{height:100%;background:#35ee7b}
-.ai-box{background:#1a2a1a;border:1px solid #35ee7b;border-radius:10px;padding:16px;margin-top:12px;line-height:1.7;font-size:14.8px}
-.ai-btn{background:#35ee7b;color:#06120a}
-.h2h-table{width:100%;font-size:13px;margin-top:10px}
-.h2h-table td{padding:6px 4px;border-bottom:1px solid #293945}
-.about{background:#111a23;border:1px solid #293945;border-radius:15px;padding:22px;margin-top:20px;line-height:1.7}
-body.light .about{background:#fff;border-color:#ddd}
-.question-box{display:flex;gap:8px;margin-top:10px}
-.question-box input{flex:1;color:#fff}
-body.light .question-box input{color:#111}
-.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:100;align-items:center;justify-content:center}
-.modal-content{background:#111a23;padding:20px;border-radius:12px;max-width:500px;width:90%;max-height:80vh;overflow:auto}
-body.light .modal-content{background:#fff;color:#111}
-footer{text-align:center;color:#8996a2;padding:20px;font-size:13px}
-.stats-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
-.stat-card{background:#0f1820;border:1px solid #2a3a48;border-radius:10px;padding:12px;text-align:center}
-body.light .stat-card{background:#f0f4f8;border-color:#d0d8e0}
-.stat-card .label{font-size:11px;color:#8a9aab;margin-bottom:4px}
-.stat-card .value{font-size:18px;font-weight:bold;color:#35ee7b}
-.score-pred{background:linear-gradient(135deg,#1a2a1a,#0f1a0f);border:1px solid #35ee7b;border-radius:12px;padding:16px;text-align:center;margin:14px 0}
-.score-pred .title{font-size:12px;color:#8a9aab;margin-bottom:6px}
-.score-pred .score{font-size:28px;font-weight:800;color:#35ee7b;letter-spacing:2px}
-.form-badges{display:flex;gap:4px;justify-content:center;margin-top:6px;flex-wrap:wrap}
-.form-badge{width:22px;height:22px;border-radius:4px;font-size:11px;font-weight:bold;display:flex;align-items:center;justify-content:center}
-.form-badge.W{background:#27d96d;color:#06120a}
-.form-badge.D{background:#f0c040;color:#1a1500}
-.form-badge.L{background:#ff6b6b;color:#fff}
-.sponsor-bar{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:16px;padding-top:14px;border-top:1px solid #293945}
-.onewin-btn{display:block;width:100%;margin-top:14px;padding:14px;background:linear-gradient(135deg,#00a3ff,#0077cc);color:white;font-weight:bold;font-size:16px;border:none;border-radius:10px;text-align:center;text-decoration:none;cursor:pointer}
-.onewin-btn:hover{opacity:.9}
-.onewin-btn-small{display:inline-block;margin-top:12px;padding:10px 18px;background:linear-gradient(135deg,#00a3ff,#0077cc);color:white;font-weight:bold;font-size:14px;border:none;border-radius:8px;text-decoration:none}
-@media(max-width:600px){
-  .stats-grid{grid-template-columns:1fr 1fr}
-  header{flex-wrap:wrap}
-  .sponsors{order:3;width:100%;justify-content:center;margin-top:6px}
-}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ISO ANALİZ</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    *{box-sizing:border-box}
+    body{margin:0;background:#080d12;color:white;font-family:Arial,sans-serif;transition:.3s}
+    body.light{background:#f4f6f8;color:#111}
+    header{background:#101820;padding:12px 16px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #293945;position:sticky;top:0;z-index:10;gap:10px}
+    body.light header{background:#fff;border-color:#ddd}
+    .logo{font-size:22px;font-weight:bold;color:#35ee7b;white-space:nowrap}
+    .sponsors{display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:center}
+    .sponsor-link{display:inline-flex;align-items:center;gap:6px;text-decoration:none;padding:5px 10px;border-radius:8px;font-size:12px;font-weight:600;transition:.2s}
+    .sponsor-link.star{background:#2a2410;color:#f0c040;border:1px solid #5a4a1a}
+    .sponsor-link.onewin{background:#0a1628;color:#00a3ff;border:1px solid #1a3a5c}
+    .sponsor-link:hover{opacity:.85;transform:translateY(-1px)}
+    .onewin-logo{font-weight:800;font-size:15px;letter-spacing:-0.5px}
+    .onewin-logo span{color:#00a3ff}
+    .theme-btn{background:#18242e;color:white;border:0;padding:8px 12px;border-radius:8px;cursor:pointer;flex-shrink:0}
+    main{max-width:980px;margin:auto;padding:15px}
+    .panel{background:#111a23;border:1px solid #293945;border-radius:15px;padding:18px;margin-bottom:16px}
+    body.light .panel{background:#fff;border-color:#ddd}
+    h2{margin-top:0}
+    label{display:block;margin:10px 0 5px;color:#aab7c3}
+    select,button,input,textarea{width:100%;padding:12px;border-radius:8px;border:1px solid #344451;background:#18242e;color:white;font-size:15px}
+    body.light select,body.light button,body.light input,body.light textarea{background:#f0f0f0;color:#111;border-color:#ccc}
+    button{margin-top:10px;background:#27d96d;color:#06120a;font-weight:bold;border:0;cursor:pointer}
+    .tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+    .tabs button{flex:1;min-width:80px;padding:8px;background:#18242e;border:1px solid #344451;border-radius:8px;color:white;margin-top:0;font-size:12px}
+    .tabs button.active{background:#27d96d;color:#06120a}
+    table{width:100%;border-collapse:collapse;margin-top:8px;font-size:13px}
+    th,td{padding:6px;text-align:left;border-bottom:1px solid #293945}
+    th{color:#35ee7b}
+    .match{background:#192630;padding:10px 12px;border-radius:8px;margin:6px 0;font-size:14px;cursor:pointer}
+    body.light .match{background:#f5f5f5}
+    .live{color:#ff6b6b;font-weight:bold}
+    .report-box{background:#192630;padding:14px;border-radius:10px;margin-top:10px;line-height:1.55}
+    body.light .report-box{background:#f0f0f0}
+    .prob{font-size:18px;font-weight:bold;margin:10px 0;text-align:center}
+    .prob-bar{height:7px;background:#293945;border-radius:4px;overflow:hidden;margin:6px 0 12px}
+    .prob-fill{height:100%;background:#35ee7b}
+    .score-pred{text-align:center;margin:16px 0}
+    .score-pred .title{font-size:13px;color:#aab7c3;margin-bottom:4px}
+    .score-pred .score{font-size:28px;font-weight:bold;color:#35ee7b}
+    .stats-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}
+    .stat-card{background:#192630;padding:12px;border-radius:10px}
+    body.light .stat-card{background:#eee}
+    .stat-card .label{font-size:12px;color:#aab7c3;margin-bottom:4px}
+    .stat-card .value{font-size:15px;font-weight:bold}
+    .form-badges{display:flex;gap:4px;margin-top:6px;flex-wrap:wrap}
+    .form-badge{width:22px;height:22px;border-radius:4px;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:bold}
+    .form-badge.W{background:#27d96d;color:#06120a}
+    .form-badge.D{background:#f0c040;color:#333}
+    .form-badge.L{background:#ff6b6b;color:white}
+    .ai-btn{background:#1a3a2a;color:#35ee7b;border:1px solid #2a5a3a;margin-top:12px}
+    .question-box{display:flex;gap:8px;margin-top:10px}
+    .question-box input{flex:1}
+    .question-box button{width:auto;margin-top:0;padding:12px 18px}
+    .ai-box{background:#1a2a1a;border:1px solid #2a4a2a;padding:12px;border-radius:8px;margin-top:10px;line-height:1.5}
+    body.light .ai-box{background:#e8f5e9;border-color:#a5d6a7;color:#111}
+    .onewin-btn,.onewin-btn-small{display:inline-block;background:#00a3ff;color:white;text-decoration:none;padding:10px 16px;border-radius:8px;font-weight:bold;margin-top:12px;text-align:center}
+    .onewin-btn-small{padding:8px 12px;font-size:13px}
+    .h2h-table{font-size:12px}
+    .modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:100;align-items:center;justify-content:center}
+    .modal-content{background:#111a23;border:1px solid #293945;border-radius:12px;padding:20px;max-width:420px;width:90%;max-height:80vh;overflow:auto}
+    body.light .modal-content{background:#fff;border-color:#ddd}
+    footer{text-align:center;padding:20px;color:#6a7a8a;font-size:13px}
+  </style>
 </head>
 <body>
 <header>
@@ -92,42 +84,47 @@ body.light .stat-card{background:#f0f4f8;border-color:#d0d8e0}
 
 <div id="matchModal" class="modal" onclick="if(event.target===this)this.style.display='none'">
   <div class="modal-content">
-    <span style="float:right;font-size:22px;cursor:pointer" onclick="document.getElementById('matchModal').style.display='none'">&times;</span>
+    <span style="float:right;font-size:22px;cursor:pointer" onclick="document.getElementById('matchModal').style.display='none'">×</span>
     <h3 id="modalTitle">Maç Detayı</h3>
     <div id="modalBody"></div>
   </div>
 </div>
 
 <main>
+  <!-- Takım Analizi -->
   <section class="panel">
     <h2>⚽ Takım Analizi <span id="favStar" style="cursor:pointer" onclick="toggleFav()">☆</span></h2>
     <label>Ev sahibi</label>
-    <select id="home"></select>
+    <select id="home"><option>Yükleniyor...</option></select>
     <label>Deplasman</label>
-    <select id="away"></select>
+    <select id="away"><option>Yükleniyor...</option></select>
     <button onclick="analyze()">ANALİZ ET</button>
     <div id="report" class="report-box">Takımlar yükleniyor...</div>
   </section>
 
+  <!-- Günün Kuponu -->
   <section class="panel">
     <h2>🎫 Günün Kuponu</h2>
-    <textarea id="couponText" rows="4" placeholder="Kupon detayını yaz..."></textarea>
-    <div style="display:flex;gap:10px;margin-top:10px">
-      <button onclick="shareCoupon('whatsapp')">WhatsApp</button>
-      <button onclick="shareCoupon('twitter')">X</button>
+    <textarea id="couponText" rows="3" placeholder="Kupon detayını yaz..."></textarea>
+    <div style="display:flex;gap:8px;margin-top:10px">
+      <button onclick="shareCoupon('whatsapp')" style="flex:1">WhatsApp</button>
+      <button onclick="shareCoupon('x')" style="flex:1">X</button>
     </div>
   </section>
 
+  <!-- Bugünün Maçları -->
   <section class="panel">
     <h2>📅 Bugünün Maçları</h2>
     <div id="today">Yükleniyor...</div>
   </section>
 
+  <!-- Canlı Maçlar -->
   <section class="panel">
     <h2>🔴 Canlı Maçlar</h2>
     <div id="live">Yükleniyor...</div>
   </section>
 
+  <!-- Puan Durumu -->
   <section class="panel">
     <h2>🏆 Puan Durumu</h2>
     <div class="tabs" id="leagueTabs">
@@ -141,21 +138,18 @@ body.light .stat-card{background:#f0f4f8;border-color:#d0d8e0}
     <div id="standings">Yükleniyor...</div>
   </section>
 
-  <section class="about">
+  <!-- Hakkımızda -->
+  <section class="panel">
     <h2>Hakkımızda</h2>
-    <p><strong>ISO ANALİZ</strong>, futbolseverlerin maçları daha iyi anlaması için oluşturulmuş bağımsız bir analiz platformudur.</p>
-    <p>Kurucu <strong>İsmail Eren</strong> olarak bu projeyi hayata geçirdim. Amacım veriye dayalı, sade ve kullanışlı bir analiz aracı sunmaktır.</p>
-    <p style="margin-top:15px;color:#35ee7b;font-weight:bold">— İsmail Eren, Kurucu</p>
-    
-    <div class="sponsor-bar">
-      <a class="sponsor-link star" href="#" onclick="return false;">☕ Star Cafe</a>
-      <a class="sponsor-link onewin" href="https://1win.co.tz/" target="_blank" rel="noopener noreferrer">
-        <span class="onewin-logo"><span>1</span>win</span>
-      </a>
-    </div>
+    <p><b>ISO ANALİZ</b>, futbolseverlerin maçları daha iyi anlaması için oluşturulmuş bağımsız bir analiz platformudur.</p>
+    <p>Kurucu <b>İsmail Eren</b> olarak bu projeyi hayata geçirdim. Amacım veriye dayalı, sade ve kullanışlı bir analiz aracı sunmaktır.</p>
+    <p style="margin-top:12px;color:#aab7c3">— İsmail Eren, Kurucu</p>
   </section>
 </main>
-<footer>© 2026 ISO ANALİZ • Sponsorlar: Star Cafe &amp; 1win</footer>
+
+<footer>
+  Sponsor: <b>Star Cafe</b> &nbsp;|&nbsp; ISO ANALİZ © 2026
+</footer>
 
 <script>
 const API_KEY = "gapk_8b131482bc312ca482baef12447de5f5e6a9a2c9db8d1f75ca4f8d8458e85494";
@@ -166,8 +160,8 @@ const LEAGUES = {
   premier: "cmr77dvkr005nrx06lp7rvp49",
   seriea: "cmr77dvpd006yrx06zig7907g",
   laliga: "cmr77dvnt006nrx063v3w622e",
-  ucl: "cmr77dw0r00eqrx06s4y8q8k9",
-  uel: "cmr77dw0s00errx06t5z9r0l0"
+  ucl: "cmr77dw0r00eqrx06s4y8q8k9",   // 404 veriyor, güncellenmeli
+  uel: "cmr77dw0s00errx06t5z9r0l0"    // 404 veriyor, güncellenmeli
 };
 let currentLeague = "super";
 let allTeams = [];
@@ -218,32 +212,39 @@ async function loadAllTeams() {
 }
 
 function analyzeLast(results, team) {
-  if (!results?.length) return {wins:0, draws:0, losses:0, goalsFor:0, goalsAgainst:0, over25:0, played:0, form:[]};
-  let w=0, d=0, l=0, gf=0, ga=0, o=0;
+  if (!results?.length) return {wins:0, draws:0, losses:0, goalsFor:0, goalsAgainst:0, over25:0, btts:0, played:0, form:[]};
+  
+  let w=0, d=0, l=0, gf=0, ga=0, o=0, btts=0;
   const form = [];
+  const teamLower = team.toLowerCase();
+
   results.slice(0,10).forEach(m => {
     const hs = +(m.homeTeamScore ?? m.homeScore ?? 0);
     const as = +(m.awayTeamScore ?? m.awayScore ?? 0);
-    const isHome = (m.homeTeamName || "").toLowerCase().includes(team.toLowerCase().split(" ")[0]);
-    const sc = isHome ? hs : as, con = isHome ? as : hs;
-    gf += sc; ga += con;
-    if (hs+as > 2.5) o++;
+    const homeName = (m.homeTeamName || m.homeTeam?.name || "").toLowerCase();
+    const awayName = (m.awayTeamName || m.awayTeam?.name || "").toLowerCase();
+
+    const isHome = homeName.includes(teamLower) || teamLower.includes(homeName.split(" ")[0]);
+    const sc = isHome ? hs : as;
+    const con = isHome ? as : hs;
+
+    gf += sc;
+    ga += con;
+    if (hs + as > 2.5) o++;
+    if (hs > 0 && as > 0) btts++;
+
     if (sc > con) { w++; form.push("W"); }
     else if (sc === con) { d++; form.push("D"); }
     else { l++; form.push("L"); }
   });
-  return {wins:w, draws:d, losses:l, goalsFor:gf, goalsAgainst:ga, over25:o, played: Math.min(10, results.length), form};
-}
 
-function predictScore(homeName, awayName, probs, hL, aL) {
-  const hAvg = hL.goalsFor / (hL.played || 1);
-  const aAvg = aL.goalsFor / (aL.played || 1);
-  let hGoals = Math.round(hAvg * 0.9 + (probs.home > 58 ? 0.4 : 0));
-  let aGoals = Math.round(aAvg * 0.8);
-  hGoals = Math.max(0, Math.min(4, hGoals));
-  aGoals = Math.max(0, Math.min(3, aGoals));
-  if (probs.home > 62) hGoals = Math.max(hGoals, aGoals + 1);
-  return `${hGoals}-${aGoals}`;
+  return {
+    wins: w, draws: d, losses: l,
+    goalsFor: gf, goalsAgainst: ga,
+    over25: o, btts,
+    played: Math.min(10, results.length),
+    form
+  };
 }
 
 function formBadges(form) {
@@ -251,34 +252,28 @@ function formBadges(form) {
   return `<div class="form-badges">${form.map(f => `<span class="form-badge ${f}">${f}</span>`).join("")}</div>`;
 }
 
-function isoAnalizBotu(question, data) {
-  if (!data) return "**İso Analiz Botu:** Önce iki takım seçip analiz yapman lazım.";
-  const { homeName, awayName, probs, hL, aL } = data;
-  const q = (question || "").toLowerCase().trim();
-  const fav = probs.home >= probs.away ? homeName : awayName;
-  const hAvg = (hL.goalsFor / (hL.played || 1)).toFixed(1);
-  const aAvg = (aL.goalsFor / (aL.played || 1)).toFixed(1);
-  const score = predictScore(homeName, awayName, probs, hL, aL);
-  const bothLikely = parseFloat(hAvg) > 1.05 && parseFloat(aAvg) > 1.0;
+function predictScore(homeName, awayName, probs, hL, aL) {
+  const hAvg = hL.goalsFor / (hL.played || 1);
+  const aAvg = aL.goalsFor / (aL.played || 1);
 
-  if (q.includes("merhaba") || q.includes("selam") || q.includes("hey")) {
-    return `**İso Analiz Botu:** Merhaba! ${homeName} vs ${awayName} maçını analiz ettim. Favorim: <b>${fav}</b>. Tahmini skor: <b>${score}</b>. Daha detaylı soru sorabilirsin.`;
-  }
-  if (q.includes("skor") || q.includes("kaç") || q.includes("tahmin")) {
-    return `**İso Analiz Botu:** Tahmini skor: <b>${score}</b><br>${homeName} ort. gol: ${hAvg} | ${awayName} ort. gol: ${aAvg}`;
-  }
-  if (q.includes("favori") || q.includes("kim kazanır") || q.includes("kazanır")) {
-    return `**İso Analiz Botu:** Verilere göre favori: <b>${fav}</b> (%${Math.max(probs.home, probs.away)})`;
-  }
-  if (q.includes("over") || q.includes("üst") || q.includes("2.5") || q.includes("gol")) {
-    const overPct = Math.round(((hL.over25 + aL.over25) / (hL.played + aL.played || 1)) * 100);
-    return `**İso Analiz Botu:** Over 2.5 ihtimali yaklaşık %${overPct}. ${bothLikely ? "Her iki takım da gol atabilir." : "Daha temkinli bir maç olabilir."}`;
-  }
-  return `**İso Analiz Botu:** ${homeName} %${probs.home} — ${awayName} %${probs.away}<br>
-Tahmini skor: <b>${score}</b><br>
-${homeName} son 10: ${hL.wins}G ${hL.draws}B ${hL.losses}M (ort. ${hAvg} gol)<br>
-${awayName} son 10: ${aL.wins}G ${aL.draws}B ${aL.losses}M (ort. ${aAvg} gol)<br>
-Favori: <b>${fav}</b>`;
+  let hGoals = hAvg * 0.85;
+  let aGoals = aAvg * 0.75;
+
+  if (probs.home >= 58) hGoals += 0.35;
+  if (probs.away >= 58) aGoals += 0.35;
+
+  const hForm = hL.wins - hL.losses;
+  const aForm = aL.wins - aL.losses;
+  hGoals += hForm * 0.08;
+  aGoals += aForm * 0.08;
+
+  hGoals = Math.max(0, Math.min(4, Math.round(hGoals)));
+  aGoals = Math.max(0, Math.min(3, Math.round(aGoals)));
+
+  if (probs.home > 63 && hGoals <= aGoals) hGoals = aGoals + 1;
+  if (probs.away > 63 && aGoals <= hGoals) aGoals = hGoals + 1;
+
+  return `${hGoals}-${aGoals}`;
 }
 
 async function analyze() {
@@ -372,6 +367,92 @@ async function analyze() {
   } catch(e) {
     report.innerHTML = `<p style="color:#ff6b6b">Hata: ${e.message}</p>`;
   }
+}
+
+function isoAnalizBotu(question, data) {
+  if (!data) return "**İso Analiz Botu:** Önce iki takım seçip **ANALİZ ET** butonuna basman lazım.";
+
+  const { homeName, awayName, probs, hL, aL } = data;
+  const q = (question || "").toLowerCase().trim();
+  const fav = probs.home >= probs.away ? homeName : awayName;
+  const underdog = fav === homeName ? awayName : homeName;
+  const favProb = Math.max(probs.home, probs.away);
+  const hAvg = (hL.goalsFor / (hL.played || 1)).toFixed(1);
+  const aAvg = (aL.goalsFor / (aL.played || 1)).toFixed(1);
+  const score = predictScore(homeName, awayName, probs, hL, aL);
+  const overPct = Math.round(((hL.over25 + aL.over25) / ((hL.played + aL.played) || 1)) * 100);
+  const bttsPct = Math.round(((hL.btts + aL.btts) / ((hL.played + aL.played) || 1)) * 100);
+  const bothLikely = parseFloat(hAvg) > 1.05 && parseFloat(aAvg) > 1.0;
+
+  if (q.includes("merhaba") || q.includes("selam") || q.includes("hey") || q.includes("naber") || q.includes("sa")) {
+    return `**İso Analiz Botu:** Merhaba! 👋<br>
+${homeName} vs ${awayName} maçını inceledim.<br>
+Favorim: <b>${fav}</b> (%${favProb})<br>
+Tahmini skor: <b>${score}</b><br><br>
+Ne sormak istersin? (skor, form, over, btts, neden, tavsiye)`;
+  }
+
+  if (q.includes("skor") || q.includes("kaç") || q.includes("tahmin") || q.includes("sonuç")) {
+    return `**İso Analiz Botu:** Tahmini skor → <b>${score}</b><br><br>
+${homeName} ortalama gol: <b>${hAvg}</b><br>
+${awayName} ortalama gol: <b>${aAvg}</b><br><br>
+Bu skoru form ve ortalama gollere göre hesapladım.`;
+  }
+
+  if (q.includes("favori") || q.includes("kim kazanır") || q.includes("kazanır") || q.includes("kim alır") || q.includes("hangi takım")) {
+    return `**İso Analiz Botu:** Verilere göre favori → <b>${fav}</b> (%${favProb})<br><br>
+${underdog} biraz daha geride görünüyor.`;
+  }
+
+  if (q.includes("neden") || q.includes("niye") || q.includes("nasıl") || q.includes("sebebi")) {
+    const reason = probs.home > probs.away 
+      ? `${homeName} son maçlarda daha stabil (${hL.wins}G ${hL.draws}B ${hL.losses}M) ve gol ortalaması daha yüksek.`
+      : `${awayName} son maçlarda daha iyi formda (${aL.wins}G ${aL.draws}B ${aL.losses}M).`;
+    return `**İso Analiz Botu:** Favori ${fav} çünkü:<br><br>${reason}<br><br>Ayrıca güç hesabı da bu yönde çıktı.`;
+  }
+
+  if (q.includes("over") || q.includes("üst") || q.includes("2.5") || (q.includes("gol") && !q.includes("btts") && !q.includes("karşılıklı"))) {
+    let comment = overPct >= 55 
+      ? "Gol beklentisi yüksek görünüyor." 
+      : overPct <= 40 
+        ? "Daha temkinli, düşük skorlu bir maç olabilir." 
+        : "Orta seviye gol beklentisi var.";
+    return `**İso Analiz Botu:** Over 2.5 ihtimali ≈ <b>%${overPct}</b><br><br>${comment}`;
+  }
+
+  if (q.includes("under") || q.includes("alt") || q.includes("düşük skor")) {
+    const underPct = 100 - overPct;
+    return `**İso Analiz Botu:** Under 2.5 ihtimali ≈ <b>%${underPct}</b><br><br>
+${underPct >= 55 ? "Düşük skorlu maç ihtimali daha yüksek." : "Gol gelme ihtimali de az değil."}`;
+  }
+
+  if (q.includes("btts") || q.includes("karşılıklı") || q.includes("her iki") || q.includes("ikisi de gol")) {
+    return `**İso Analiz Botu:** Her iki takımın da gol atma ihtimali ≈ <b>%${bttsPct}</b><br><br>
+${bothLikely ? "İki takım da gol atabilir, BTTS makul görünüyor." : "Bir tarafın gol atma ihtimali daha düşük olabilir."}`;
+  }
+
+  if (q.includes("form") || q.includes("son durum") || q.includes("nasıl gidiyor")) {
+    return `**İso Analiz Botu:** Son 10 maç formları:<br><br>
+<b>${homeName}</b>: ${hL.wins}G ${hL.draws}B ${hL.losses}M (ort. ${hAvg} gol)<br>
+<b>${awayName}</b>: ${aL.wins}G ${aL.draws}B ${aL.losses}M (ort. ${aAvg} gol)`;
+  }
+
+  if (q.includes("tavsiye") || q.includes("öner") || q.includes("bahis") || q.includes("ne oynanır") || q.includes("ne yazayım")) {
+    let advice = "";
+    if (favProb >= 60) advice = `En temiz seçenek <b>${fav} galibiyeti</b> olabilir.`;
+    else if (overPct >= 58) advice = `Over 2.5 veya BTTS daha mantıklı duruyor.`;
+    else advice = `Bu maçta net favori yok, temkinli oynamak lazım.`;
+    
+    return `**İso Analiz Botu:** Kısa tavsiye:<br><br>${advice}<br><br>
+Tahmini skor: <b>${score}</b>`;
+  }
+
+  return `**İso Analiz Botu:** ${homeName} <b>%${probs.home}</b> — ${awayName} <b>%${probs.away}</b><br><br>
+Tahmini skor: <b>${score}</b><br>
+${homeName} son 10: ${hL.wins}G ${hL.draws}B ${hL.losses}M (ort. ${hAvg})<br>
+${awayName} son 10: ${aL.wins}G ${aL.draws}B ${aL.losses}M (ort. ${aAvg})<br>
+Favori: <b>${fav}</b><br><br>
+Daha detaylı sormak istersen: <b>skor, form, over, btts, neden, tavsiye</b> yazabilirsin.`;
 }
 
 function showAI() {
